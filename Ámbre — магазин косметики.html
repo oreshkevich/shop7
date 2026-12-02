@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ámbre — магазин косметики</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F7F3F6;--surf:#fff;--ink:#2B1A33;--mute:#6E5F76;--acc:#A3195B;--acc-ink:#fff;--line:#E6DCE4;--tint:#EFE4EC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1220;--surf:#26192C;--ink:#F4EAF2;--mute:#B7A6BF;--acc:#E0679E;--acc-ink:#1B1220;--line:#3A2A42;--tint:#2F2036;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1220;--surf:#26192C;--ink:#F4EAF2;--mute:#B7A6BF;--acc:#E0679E;--acc-ink:#1B1220;--line:#3A2A42;--tint:#2F2036;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.logo{font-size:28px;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:6px;align-items:center}
+.nl{background:none;border:0;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+.nl.on{background:var(--tint)}
+.cartbtn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+.hero{padding:44px 0 20px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.08;max-width:15em}
+.hero p{color:var(--mute);max-width:34em;margin:14px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:24px 0}
+.chip{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-left:auto;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:190px;display:grid;place-items:end center;background:var(--tint);padding-bottom:26px}
+.b{background:var(--c);box-shadow:inset -10px 0 0 rgba(0,0,0,.1),inset 8px 0 0 rgba(255,255,255,.25);position:relative}
+.b.bottle{width:62px;height:112px;border-radius:12px 12px 16px 16px}
+.b.bottle::before{content:"";position:absolute;left:18px;top:-26px;width:26px;height:28px;background:var(--ink);border-radius:5px 5px 2px 2px}
+.b.jar{width:104px;height:66px;border-radius:12px}
+.b.jar::before{content:"";position:absolute;left:-4px;right:-4px;top:-18px;height:20px;background:var(--ink);border-radius:8px}
+.b.tube{width:56px;height:124px;border-radius:6px 6px 22px 22px;clip-path:polygon(0 0,100% 0,100% 88%,70% 100%,30% 100%,0 88%)}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{color:var(--mute);font-size:13px}
+.card h3{font-size:20px;line-height:1.25}
+.desc{color:var(--mute);font-size:14px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:700;font-size:18px}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 14px;font-weight:600}
+.empty{color:var(--mute);padding:30px 0}
+.panel{max-width:520px;margin:40px auto 70px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:28px}
+.panel h2{font-size:30px;margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pri{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:11px 22px;font-weight:700;margin-top:18px}
+.sec{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.msg{margin-top:12px;font-size:14px;color:var(--acc);min-height:1em}
+.order{border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+.order b{display:block}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:20}
+.scrim.on{display:block}
+aside{position:fixed;top:0;bottom:0;right:0;width:min(400px,100%);background:var(--surf);z-index:21;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));border-left:1px solid var(--line)}
+aside.on{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ch h2{font-size:26px}
+.items{flex:1;overflow:auto;margin:12px 0}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+.hid{display:none}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:20px 0}
+@media(prefers-reduced-motion:reduce){aside,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#catalog">Ámbre</a>
+  <nav>
+    <a class="nl" id="n-catalog" href="#catalog">Каталог</a>
+    <a class="nl" id="n-account" href="#account">Личный кабинет</a>
+    <button class="cartbtn" onclick="openCart()">Корзина · <span id="cnt">0</span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="v-catalog">
+    <div class="hero">
+      <h1>Уход за кожей без лишнего в составе</h1>
+      <p>Учебный магазин косметики: выберите товар, добавьте его в корзину и оформите заказ в личном кабинете.</p>
+    </div>
+    <div class="tools" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-account" class="hid"></section>
+</main>
+
+<footer><div class="wrap">Ámbre — учебный проект. Данные хранятся только в вашем браузере, оплата не производится.</div></footer>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside id="cart" aria-label="Корзина">
+  <div class="ch"><h2>Корзина</h2><button class="sec" onclick="closeCart()">Закрыть</button></div>
+  <div class="items" id="items"></div>
+  <div class="tot"><span>Итого</span><span id="total">0 ₽</span></div>
+  <button class="pri" onclick="checkout()">Оформить заказ</button>
+  <div class="msg" id="cmsg"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+ {id:1,n:'Сыворотка с витамином C',c:'Сыворотки',p:1890,col:'#F2A04E',t:'bottle',d:'30 мл. Выравнивает тон и добавляет коже сияние.'},
+ {id:2,n:'Гиалуроновая сыворотка',c:'Сыворотки',p:1590,col:'#7FB7D6',t:'bottle',d:'30 мл. Увлажняет на 24 часа, подходит для чувствительной кожи.'},
+ {id:3,n:'Крем для лица дневной',c:'Кремы',p:1290,col:'#E9B7C9',t:'jar',d:'50 мл. Лёгкая текстура и SPF 20.'},
+ {id:4,n:'Ночной восстанавливающий крем',c:'Кремы',p:1750,col:'#B9A3D9',t:'jar',d:'50 мл. С пептидами и маслом ши.'},
+ {id:5,n:'Гель для умывания',c:'Очищение',p:690,col:'#9BCF9E',t:'tube',d:'150 мл. Мягко очищает, не стягивает кожу.'},
+ {id:6,n:'Мицеллярная вода',c:'Очищение',p:550,col:'#C9E4EC',t:'bottle',d:'250 мл. Снимает макияж без трения.'},
+ {id:7,n:'Бальзам для губ',c:'Макияж и губы',p:350,col:'#D8566E',t:'tube',d:'12 г. Питает и защищает в холодную погоду.'},
+ {id:8,n:'Тональный флюид',c:'Макияж и губы',p:1490,col:'#E3B896',t:'bottle',d:'30 мл. Естественное покрытие, 6 оттенков.'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const mem={};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let cart=store.get('cart',{}), users=store.get('users',{}), session=store.get('session',null), orders=store.get('orders',{});
+let cat='Все', q='', tab='login';
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* Каталог */
+function renderChips(){
+  const cats=['Все',...new Set(PRODUCTS.map(p=>p.c))];
+  $('chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')+
+   `<input class="search" id="q" placeholder="Поиск по названию" value="${esc(q)}" oninput="setQ(this.value)" aria-label="Поиск">`;
+}
+function setCat(c){cat=c;renderChips();renderGrid()}
+function setQ(v){q=v;renderGrid()}
+function renderGrid(){
+  const list=PRODUCTS.filter(p=>(cat==='Все'||p.c===cat)&&p.n.toLowerCase().includes(q.trim().toLowerCase()));
+  $('grid').innerHTML=list.length?list.map(p=>`
+   <article class="card">
+     <div class="pic"><div class="b ${p.t}" style="--c:${p.col}"></div></div>
+     <div class="info"><span class="cat">${p.c}</span><h3>${p.n}</h3><p class="desc">${p.d}</p>
+       <div class="row"><span class="price">${fmt(p.p)}</span><button class="add" onclick="addToCart(${p.id})">В корзину</button></div>
+     </div></article>`).join(''):'<p class="empty">Ничего не найдено. Измените запрос или выберите другую категорию.</p>';
+}
+
+/* Корзина */
+function save(){store.set('cart',cart)}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();renderCart();toast('Товар добавлен в корзину')}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,n])=>s+PRODUCTS.find(p=>p.id==id).p*n,0)}
+function renderCart(){
+  const ent=Object.entries(cart);
+  $('cnt').textContent=ent.reduce((s,[,n])=>s+n,0);
+  $('items').innerHTML=ent.length?ent.map(([id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return `
+   <div class="it"><span>${p.n}</span><b>${fmt(p.p*n)}</b>
+   <div class="qty"><button onclick="chg(${id},-1)" aria-label="Меньше">−</button>${n}<button onclick="chg(${id},1)" aria-label="Больше">+</button></div>
+   <button class="sec" style="justify-self:end;padding:4px 10px" onclick="chg(${id},-${n})">Удалить</button></div>`}).join(''):'<p class="empty">В корзине пока пусто. Добавьте товары из каталога.</p>';
+  $('total').textContent=fmt(cartTotal());
+}
+function openCart(){$('cmsg').textContent='';$('cart').classList.add('on');$('scrim').classList.add('on')}
+function closeCart(){$('cart').classList.remove('on');$('scrim').classList.remove('on')}
+function checkout(){
+  if(!Object.keys(cart).length){$('cmsg').textContent='Добавьте хотя бы один товар.';return}
+  if(!session){closeCart();location.hash='#account';tab='login';renderAccount('Войдите, чтобы оформить заказ.');return}
+  const lines=Object.entries(cart).map(([id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return `${p.n} × ${n}`});
+  const o={no:(orders[session]||[]).length+1,date:new Date().toLocaleDateString('ru-RU'),lines,sum:cartTotal()};
+  orders[session]=[o,...(orders[session]||[])];store.set('orders',orders);
+  cart={};save();renderCart();closeCart();location.hash='#account';renderAccount();toast('Заказ оформлен');
+}
+
+/* Личный кабинет */
+function renderAccount(note){
+  const el=$('v-account');
+  if(!session){
+    el.innerHTML=`<div class="panel"><h2>Личный кабинет</h2><p class="cat">${esc(note||'Войдите или создайте аккаунт.')}</p>
+     <div class="tabs"><button class="chip ${tab==='login'?'on':''}" onclick="tab='login';renderAccount()">Вход</button><button class="chip ${tab==='reg'?'on':''}" onclick="tab='reg';renderAccount()">Регистрация</button></div>
+     <form onsubmit="event.preventDefault();${tab==='login'?'doLogin()':'doReg()'}">
+      ${tab==='reg'?'<label for="f-name">Имя</label><input id="f-name" required autocomplete="name">':''}
+      <label for="f-mail">Эл. почта</label><input id="f-mail" type="email" required autocomplete="email">
+      <label for="f-pass">Пароль (от 4 символов)</label><input id="f-pass" type="password" minlength="4" required autocomplete="${tab==='login'?'current-password':'new-password'}">
+      <button class="pri" type="submit">${tab==='login'?'Войти':'Создать аккаунт'}</button><div class="msg" id="amsg"></div></form></div>`;
+    return;
+  }
+  const u=users[session],os=orders[session]||[];
+  el.innerHTML=`<div class="panel"><h2>Здравствуйте, ${esc(u.name)}</h2><p class="cat">${esc(session)}</p>
+   <h3 style="margin-top:24px;font-size:22px">Мои заказы</h3>
+   ${os.length?os.map(o=>`<div class="order"><b>Заказ №${o.no} от ${o.date} — ${fmt(o.sum)}</b>${o.lines.map(esc).join('<br>')}</div>`).join(''):'<p class="empty">Заказов пока нет. Оформите первый из каталога.</p>'}
+   <button class="sec" style="margin-top:16px" onclick="logout()">Выйти</button></div>`;
+}
+function doReg(){
+  const name=$('f-name').value.trim(),mail=$('f-mail').value.trim().toLowerCase(),pass=$('f-pass').value;
+  if(users[mail]){$('amsg').textContent='Этот адрес уже зарегистрирован. Перейдите на вкладку «Вход».';return}
+  users[mail]={name,pass};store.set('users',users);session=mail;store.set('session',session);renderAccount();toast('Аккаунт создан');
+}
+function doLogin(){
+  const mail=$('f-mail').value.trim().toLowerCase(),pass=$('f-pass').value;
+  if(!users[mail]||users[mail].pass!==pass){$('amsg').textContent='Неверная почта или пароль. Проверьте данные или зарегистрируйтесь.';return}
+  session=mail;store.set('session',session);renderAccount();
+}
+function logout(){session=null;store.set('session',null);renderAccount()}
+
+/* Маршрутизация */
+function route(){
+  const acc=location.hash==='#account';
+  $('v-catalog').classList.toggle('hid',acc);$('v-account').classList.toggle('hid',!acc);
+  $('n-catalog').classList.toggle('on',!acc);$('n-account').classList.toggle('on',acc);
+  if(acc)renderAccount();
+}
+window.addEventListener('hashchange',route);
+renderChips();renderGrid();renderCart();route();
+</script>
+</body>
+</html>
